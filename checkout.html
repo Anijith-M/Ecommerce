@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Aurelia & Co.</title>
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Checkout — Aurelia & Co.">
+  <meta property="og:description" content="Secure checkout for your Aurelia & Co. jewelry.">
+  <meta property="og:image" content="https://loremflickr.com/1200/630/jewelry,necklace?lock=100">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23231D19'/><text x='16' y='22' font-family='serif' font-size='14' fill='%23A47C3B' text-anchor='middle'>A&amp;Co</text></svg>">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Public+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    .checkout-wrapper {
+      padding: 120px 24px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .checkout-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .checkout-steps {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--muted-brass);
+      padding-bottom: 16px;
+    }
+    .checkout-step {
+      background: none;
+      border: none;
+      font-family: 'Public Sans', sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--espresso);
+      opacity: 0.5;
+      cursor: pointer;
+      padding: 0;
+    }
+    .checkout-step--active {
+      opacity: 1;
+      font-weight: 500;
+      color: var(--aged-brass);
+    }
+    .checkout-step--completed {
+      opacity: 0.8;
+      cursor: pointer;
+    }
+    .checkout-content {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .checkout-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    .checkout-form-section {
+      background: var(--warm-bone);
+      border: 1px solid var(--muted-brass);
+      padding: 32px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+    .form-field {
+      margin-bottom: 16px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      color: var(--muted-brass);
+    }
+    .form-field input {
+      width: 100%;
+    }
+    .order-summary {
+      background: var(--warm-bone);
+      border: 1px solid var(--muted-brass);
+      padding: 32px;
+    }
+    .summary-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(122, 100, 53, 0.2);
+    }
+    .summary-item-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border: 1px solid var(--muted-brass);
+    }
+    .summary-item-info {
+      flex: 1;
+    }
+    .summary-item-title {
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .summary-item-meta {
+      font-size: 12px;
+      color: var(--muted-brass);
+      text-transform: uppercase;
+    }
+    .summary-totals {
+      margin-top: 24px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-family: 'Public Sans', sans-serif;
+      font-size: 14px;
+    }
+    .summary-row.total {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      border-top: 1px solid var(--muted-brass);
+      padding-top: 16px;
+      margin-top: 16px;
+      margin-bottom: 0;
+    }
+    .trust-badges {
+      margin-top: 32px;
+      border-top: 1px solid rgba(122, 100, 53, 0.2);
+      padding-top: 24px;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .trust-badge svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--aged-brass);
+      fill: none;
+      stroke-width: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar--solid" role="navigation" aria-label="Main navigation">
+    <button class="navbar__hamburger" aria-label="Open menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="index.html" class="navbar__logo">Aurelia & Co.</a>
+    <ul class="navbar__links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar__icons">
+      <button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <a href="wishlist.html" aria-label="Wishlist" style="display:flex; align-items:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+      <a href="cart.html" class="navbar__cart" aria-label="Cart" style="position: relative;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" style="display:none">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" aria-hidden="true">
+    <button class="mobile-menu__close" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <ul class="mobile-menu__links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+  </div>
+
+  <main class="checkout-wrapper">
+    <h1 class="heading-lg checkout-title">Checkout</h1>
+
+    <div class="checkout-steps" id="checkout-steps">
+      <button class="checkout-step checkout-step--active" data-step="1">Shipping</button>
+      <button class="checkout-step" data-step="2">Payment</button>
+      <button class="checkout-step" data-step="3">Review</button>
+    </div>
+
+    <div class="checkout-content" id="checkout-content">
+      <div id="checkout-form">
+        <!-- Step 1: Shipping -->
+        <div class="checkout-form-section" id="step-shipping">
+          <h3 class="label">Shipping Information</h3>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="ship-first">First Name</label>
+              <input type="text" id="ship-first" required>
+            </div>
+            <div class="form-field">
+              <label for="ship-last">Last Name</label>
+              <input type="text" id="ship-last" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="ship-email">Email</label>
+            <input type="email" id="ship-email" required>
+          </div>
+          <div class="form-field">
+            <label for="ship-address">Address</label>
+            <input type="text" id="ship-address" required>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="ship-city">City</label>
+              <input type="text" id="ship-city" required>
+            </div>
+            <div class="form-field">
+              <label for="ship-state">State</label>
+              <input type="text" id="ship-state" required>
+            </div>
+            <div class="form-field">
+              <label for="ship-zip">ZIP Code</label>
+              <input type="text" id="ship-zip" required>
+            </div>
+          </div>
+          <button type="button" class="btn btn--filled" id="to-payment">Continue to Payment</button>
+        </div>
+
+        <!-- Step 2: Payment -->
+        <div class="checkout-form-section" id="step-payment" style="display:none">
+          <h3 class="label">Payment Information</h3>
+          <p style="font-size:13px;opacity:0.6;margin-bottom:20px;">This is a demo — no real payment will be processed.</p>
+          <div class="form-field">
+            <label for="card-number">Card Number</label>
+            <input type="text" id="card-number" placeholder="4242 4242 4242 4242">
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="card-expiry">Expiry</label>
+              <input type="text" id="card-expiry" placeholder="MM/YY">
+            </div>
+            <div class="form-field">
+              <label for="card-cvv">CVV</label>
+              <input type="text" id="card-cvv" placeholder="123">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="card-name">Name on Card</label>
+            <input type="text" id="card-name">
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button type="button" class="btn" id="back-to-shipping">Back</button>
+            <button type="button" class="btn btn--filled" id="to-review">Review Order</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div class="checkout-form-section" id="step-review" style="display:none">
+          <h3 class="label">Review Your Order</h3>
+          <div id="review-items"></div>
+          <div id="review-shipping" style="margin-top:20px;"></div>
+          <div style="display:flex;gap:12px;margin-top:24px;">
+            <button type="button" class="btn" id="back-to-payment">Back</button>
+            <button type="button" class="btn btn--filled" id="place-order">Place Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary" id="checkout-summary">
+        <h3 class="label" style="margin-bottom: 24px;">Order Summary</h3>
+        <div id="summary-items"></div>
+        <div class="summary-totals">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="summary-total">₹0</span>
+          </div>
+        </div>
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+            Free Insured Shipping
+          </div>
+          <div class="trust-badge">
+            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+            Certificate of Authenticity
+          </div>
+          <div class="trust-badge">
+            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+            30-Day Returns
+          </div>
+          <div class="trust-badge">
+            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+            Lifetime Warranty on Craftsmanship
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Confirmed -->
+    <div id="order-confirmed" style="display:none;text-align:center;padding:80px 20px;">
+      <h2 class="heading-md">Thank you — your order has been placed.</h2>
+      <p id="order-number" style="margin:16px 0;color:var(--muted-brass);"></p>
+      <p>A confirmation has been sent to your email.</p>
+      <a href="shop.html" class="btn" style="margin-top:24px;">Continue Shopping</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" style="background-color: #1F2B22; color: #EDE4D2; padding: 4rem 0 2rem 0;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+      <div class="footer__grid" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+        <div class="footer__newsletter">
+          <h4 class="heading-sm" style="font-family: 'Fraunces', serif; margin-bottom: 1rem;">Stay in Touch</h4>
+          <p style="margin-bottom: 1.5rem;">Join our list for early access to new collections.</p>
+          <form class="newsletter-form" style="display: flex; gap: 0.5rem;">
+            <input type="email" placeholder="Enter your email" aria-label="Email address" required style="flex: 1; padding: 0.75rem; border: 1px solid #7A6435; background: transparent; color: #EDE4D2; border-radius: 4px;">
+            <button type="submit" class="btn btn--dark" style="padding: 0.75rem 1.5rem; background-color: #A47C3B; color: #231D19; border: none; border-radius: 4px; font-weight: 500; cursor: pointer;">Subscribe</button>
+          </form>
+        </div>
+        <div>
+          <h4 class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A6435; margin-bottom: 1rem;">Shop</h4>
+          <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><a href="shop.html" style="color: inherit; text-decoration: none;">All Jewelry</a></li>
+            <li><a href="shop.html?category=Rings" style="color: inherit; text-decoration: none;">Rings</a></li>
+            <li><a href="shop.html?category=Necklaces" style="color: inherit; text-decoration: none;">Necklaces</a></li>
+            <li><a href="shop.html?category=Earrings" style="color: inherit; text-decoration: none;">Earrings</a></li>
+            <li><a href="shop.html?category=Bracelets" style="color: inherit; text-decoration: none;">Bracelets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A6435; margin-bottom: 1rem;">Company</h4>
+          <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><a href="about.html" style="color: inherit; text-decoration: none;">About</a></li>
+            <li><a href="contact.html" style="color: inherit; text-decoration: none;">Contact</a></li>
+            <li><a href="faq.html" style="color: inherit; text-decoration: none;">FAQ</a></li>
+            <li><a href="shipping.html" style="color: inherit; text-decoration: none;">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom" style="border-top: 1px solid #7A6435; padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;">
+        <p>© 2026 Aurelia & Co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Step Elements
+      const stepShipping = document.getElementById('step-shipping');
+      const stepPayment = document.getElementById('step-payment');
+      const stepReview = document.getElementById('step-review');
+      const orderConfirmed = document.getElementById('order-confirmed');
+      const checkoutContent = document.getElementById('checkout-content');
+      const checkoutSteps = document.getElementById('checkout-steps');
+      
+      // Buttons
+      const toPaymentBtn = document.getElementById('to-payment');
+      const toReviewBtn = document.getElementById('to-review');
+      const backToShippingBtn = document.getElementById('back-to-shipping');
+      const backToPaymentBtn = document.getElementById('back-to-payment');
+      const placeOrderBtn = document.getElementById('place-order');
+      const stepIndicators = document.querySelectorAll('.checkout-step');
+      
+      let currentStep = 1;
+      
+      function updateSteps(step) {
+        currentStep = step;
+        stepIndicators.forEach(indicator => {
+          const s = parseInt(indicator.getAttribute('data-step'));
+          indicator.className = 'checkout-step';
+          if (s === step) {
+            indicator.classList.add('checkout-step--active');
+          } else if (s < step) {
+            indicator.classList.add('checkout-step--completed');
+          }
+        });
+        
+        stepShipping.style.display = step === 1 ? 'block' : 'none';
+        stepPayment.style.display = step === 2 ? 'block' : 'none';
+        stepReview.style.display = step === 3 ? 'block' : 'none';
+      }
+      
+      stepIndicators.forEach(indicator => {
+        indicator.addEventListener('click', (e) => {
+          const s = parseInt(e.target.getAttribute('data-step'));
+          if (s < currentStep) {
+            updateSteps(s);
+          }
+        });
+      });
+      
+      toPaymentBtn.addEventListener('click', () => {
+        // Simple validation check
+        const requiredFields = stepShipping.querySelectorAll('[required]');
+        let valid = true;
+        requiredFields.forEach(f => {
+          if (!f.value) valid = false;
+        });
+        if (valid) {
+          updateSteps(2);
+        } else {
+          alert('Please fill out all required shipping fields.');
+        }
+      });
+      
+      backToShippingBtn.addEventListener('click', () => updateSteps(1));
+      
+      toReviewBtn.addEventListener('click', () => {
+        updateSteps(3);
+        populateReview();
+      });
+      
+      backToPaymentBtn.addEventListener('click', () => updateSteps(2));
+      
+      placeOrderBtn.addEventListener('click', () => {
+        checkoutContent.style.display = 'none';
+        checkoutSteps.style.display = 'none';
+        orderConfirmed.style.display = 'block';
+        
+        const orderNum = 'AUR-' + Math.floor(10000 + Math.random() * 90000);
+        document.getElementById('order-number').textContent = 'Order #' + orderNum;
+        
+        // Clear cart
+        if (window.Store && typeof Store.clearCart === 'function') {
+          Store.clearCart();
+        } else {
+          localStorage.removeItem('aurelia-cart');
+        }
+        if (typeof updateCartBadge === 'function') {
+          updateCartBadge();
+        } else {
+          const badge = document.querySelector('.cart-badge');
+          if (badge) badge.textContent = '0';
+        }
+      });
+      
+      function renderSummary() {
+        const cart = (window.Store && typeof Store.getCart === 'function') ? Store.getCart() : [];
+        const summaryItemsContainer = document.getElementById('summary-items');
+        summaryItemsContainer.innerHTML = '';
+        
+        let subtotal = 0;
+        
+        if (cart.length === 0) {
+          summaryItemsContainer.innerHTML = '<p style="font-size: 14px;">Your cart is empty.</p>';
+        } else {
+          cart.forEach(item => {
+            const product = item.product;
+            const quantity = item.qty;
+            const sizeText = item.size ? ' — Size ' + item.size : '';
+            subtotal += product.price * quantity;
+            
+            summaryItemsContainer.innerHTML += `
+              <div class="summary-item">
+                <img src="${product.image}" alt="${product.name}, ${product.material}" class="summary-item-img">
+                <div class="summary-item-info">
+                  <div class="summary-item-title">${product.name}</div>
+                  <div class="summary-item-meta">Qty: ${quantity}${sizeText} | ₹${product.price.toLocaleString('en-IN')}</div>
+                </div>
+              </div>
+            `;
+          });
+        }
+        
+        const total = (window.Store && typeof Store.getCartTotal === 'function') ? Store.getCartTotal() : subtotal;
+        document.getElementById('summary-subtotal').textContent = '₹' + total.toLocaleString('en-IN');
+        document.getElementById('summary-total').textContent = '₹' + total.toLocaleString('en-IN');
+      }
+      
+      function populateReview() {
+        const reviewItems = document.getElementById('review-items');
+        const reviewShipping = document.getElementById('review-shipping');
+        
+        // Items summary for review
+        const cart = (window.Store && typeof Store.getCart === 'function') ? Store.getCart() : [];
+        let itemsHtml = '<ul style="list-style:none;padding:0;font-size:14px;margin-bottom:16px;">';
+        cart.forEach(item => {
+          const product = item.product;
+          const quantity = item.qty;
+          const sizeText = item.size ? ' (Size ' + item.size + ')' : '';
+          itemsHtml += `<li style="margin-bottom:8px;">${quantity}x ${product.name}${sizeText} — ₹${(product.price * quantity).toLocaleString('en-IN')}</li>`;
+        });
+        itemsHtml += '</ul>';
+        reviewItems.innerHTML = itemsHtml;
+        
+        // Shipping summary
+        const address = document.getElementById('ship-address').value;
+        const city = document.getElementById('ship-city').value;
+        const state = document.getElementById('ship-state').value;
+        const zip = document.getElementById('ship-zip').value;
+        
+        reviewShipping.innerHTML = `
+          <h4 class="label" style="font-size:10px;margin-bottom:8px;">Shipping To:</h4>
+          <p style="font-size:14px;line-height:1.5;">
+            ${document.getElementById('ship-first').value} ${document.getElementById('ship-last').value}<br>
+            ${address}<br>
+            ${city}, ${state} ${zip}
+          </p>
+        `;
+      }
+      
+      // Delay slightly to ensure Store functions are ready
+      setTimeout(renderSummary, 50);
+      document.addEventListener('products-loaded', renderSummary);
+    });
+  </script>
+</body>
+</html>

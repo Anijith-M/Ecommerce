@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All — Aurelia &amp; Co.</title>
+  <meta name="description" content="Browse our complete collection of fine jewelry. Filter by category, metal, price, and gemstone.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23231D19'/><text x='16' y='22' font-family='serif' font-size='14' fill='%23A47C3B' text-anchor='middle'>A&amp;Co</text></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shop All — Aurelia &amp; Co.">
+  <meta property="og:description" content="Browse our complete collection of fine jewelry. Filter by category, metal, price, and gemstone.">
+  <meta property="og:image" content="https://loremflickr.com/1200/630/jewelry,necklace?lock=100">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Public+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    .page-header {
+      padding-top: 140px; /* Clear fixed navbar */
+      padding-bottom: 40px;
+      text-align: left;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
+    .breadcrumb {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-muted-brass, #7A6435);
+      margin-bottom: 16px;
+    }
+    .page-title {
+      font-family: 'Fraunces', serif;
+      font-size: 56px;
+      font-weight: 400;
+      color: var(--color-espresso, #231D19);
+      margin: 0 0 16px 0;
+    }
+    .page-desc {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 16px;
+      color: var(--color-espresso, #231D19);
+      max-width: 600px;
+      margin: 0;
+    }
+    
+    .filter-bar-container {
+      padding: 0 5%;
+      margin-bottom: 40px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-muted-brass, #7A6435);
+    }
+    .filter-group {
+      display: flex;
+      gap: 16px;
+      flex-grow: 1;
+      flex-wrap: wrap;
+    }
+    .sort-group {
+      display: flex;
+      align-items: center;
+    }
+    select {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 14px;
+      color: var(--color-espresso, #231D19);
+      background: transparent;
+      border: 1px solid var(--color-muted-brass, #7A6435);
+      padding: 8px 32px 8px 12px;
+      border-radius: 4px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%237A6435' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='square' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      cursor: pointer;
+    }
+    select:focus {
+      outline: 2px solid var(--color-aged-brass, #A47C3B);
+      outline-offset: 2px;
+    }
+    
+    .active-filters-container {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .active-filter-tag {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid var(--color-muted-brass, #7A6435);
+      background-color: var(--color-warm-bone, #EFE8D8);
+      color: var(--color-espresso, #231D19);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .active-filter-tag span {
+      font-size: 14px;
+      line-height: 1;
+    }
+    
+    .shop-content {
+      padding: 0 5% 80px 5%;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .page-title { font-size: 40px; }
+    }
+    
+    #empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      display: none;
+    }
+    #empty-state p {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 18px;
+      color: var(--color-espresso, #231D19);
+      margin-bottom: 24px;
+    }
+    .clear-filters-btn {
+      display: inline-block;
+      font-family: 'Public Sans', sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 12px 24px;
+      border: 1px solid var(--color-aged-brass, #A47C3B);
+      background: transparent;
+      color: var(--color-espresso, #231D19);
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .clear-filters-btn:hover {
+      background: var(--color-aged-brass, #A47C3B);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar--solid" role="navigation" aria-label="Main navigation">
+    <button class="navbar__hamburger" aria-label="Open menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="index.html" class="navbar__logo">Aurelia & Co.</a>
+    <ul class="navbar__links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar__icons">
+      <button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <a href="wishlist.html" aria-label="Wishlist" style="display:flex; align-items:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+      <a href="cart.html" class="navbar__cart" aria-label="Cart" style="position: relative;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" style="display:none">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" aria-hidden="true">
+    <button class="mobile-menu__close" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <ul class="mobile-menu__links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+  </div>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Shop All</div>
+    <h1 class="page-title">Shop All</h1>
+    <p class="page-desc">Every piece in our collection, designed to last.</p>
+  </header>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar-container">
+    <div class="filter-bar">
+      <div class="filter-group">
+        <select id="filter-category" aria-label="Category">
+          <option value="">All Categories</option>
+          <option value="Rings">Rings</option>
+          <option value="Necklaces">Necklaces</option>
+          <option value="Earrings">Earrings</option>
+          <option value="Bracelets">Bracelets</option>
+        </select>
+
+        <select id="filter-metal" aria-label="Metal Type">
+          <option value="">All Metals</option>
+          <option value="Gold">Gold</option>
+          <option value="Silver">Silver</option>
+          <option value="Rose Gold">Rose Gold</option>
+          <option value="Platinum">Platinum</option>
+          <option value="Vermeil">Vermeil</option>
+        </select>
+
+        <select id="filter-price" aria-label="Price Range">
+          <option value="">All Prices</option>
+          <option value="under-300">Under ₹300</option>
+          <option value="300-700">₹300 - ₹700</option>
+          <option value="700-1000">₹700 - ₹1000</option>
+          <option value="over-1000">Over ₹1000</option>
+        </select>
+
+        <select id="filter-gem" aria-label="Gemstone">
+          <option value="">All Gemstones</option>
+          <option value="Diamond">Diamond</option>
+          <option value="Pearl">Pearl</option>
+          <option value="Emerald">Emerald</option>
+        </select>
+      </div>
+
+      <div class="sort-group">
+        <select id="sort-select" aria-label="Sort By">
+          <option value="bestselling">Bestselling</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </div>
+    
+    <div id="active-filters" class="active-filters-container"></div>
+  </div>
+
+  <!-- Shop Content -->
+  <main class="shop-content">
+    <div id="product-grid" class="grid-4">
+      <!-- Renders dynamically -->
+    </div>
+    
+    <div id="empty-state">
+      <p>No pieces match these filters.</p>
+      <a href="#" class="clear-filters clear-filters-btn">Clear Filters</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" style="background-color: #1F2B22; color: #EDE4D2; padding: 4rem 0 2rem 0;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+      <div class="footer__grid" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+        <div class="footer__newsletter">
+          <h4 class="heading-sm" style="font-family: 'Fraunces', serif; margin-bottom: 1rem;">Stay in Touch</h4>
+          <p style="margin-bottom: 1.5rem;">Join our list for early access to new collections.</p>
+          <form class="newsletter-form" style="display: flex; gap: 0.5rem;">
+            <input type="email" placeholder="Enter your email" aria-label="Email address" required style="flex: 1; padding: 0.75rem; border: 1px solid #7A6435; background: transparent; color: #EDE4D2; border-radius: 4px;">
+            <button type="submit" class="btn btn--dark" style="padding: 0.75rem 1.5rem; background-color: #A47C3B; color: #231D19; border: none; border-radius: 4px; font-weight: 500; cursor: pointer;">Subscribe</button>
+          </form>
+        </div>
+        <div>
+          <h4 class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A6435; margin-bottom: 1rem;">Shop</h4>
+          <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><a href="shop.html" style="color: inherit; text-decoration: none;">All Jewelry</a></li>
+            <li><a href="shop.html?category=Rings" style="color: inherit; text-decoration: none;">Rings</a></li>
+            <li><a href="shop.html?category=Necklaces" style="color: inherit; text-decoration: none;">Necklaces</a></li>
+            <li><a href="shop.html?category=Earrings" style="color: inherit; text-decoration: none;">Earrings</a></li>
+            <li><a href="shop.html?category=Bracelets" style="color: inherit; text-decoration: none;">Bracelets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A6435; margin-bottom: 1rem;">Company</h4>
+          <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><a href="about.html" style="color: inherit; text-decoration: none;">About</a></li>
+            <li><a href="contact.html" style="color: inherit; text-decoration: none;">Contact</a></li>
+            <li><a href="faq.html" style="color: inherit; text-decoration: none;">FAQ</a></li>
+            <li><a href="shipping.html" style="color: inherit; text-decoration: none;">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom" style="border-top: 1px solid #7A6435; padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;">
+        <p>© 2026 Aurelia & Co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  
+  <script>
+    (function() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const categorySelect = document.getElementById('filter-category');
+      const metalSelect = document.getElementById('filter-metal');
+      const priceSelect = document.getElementById('filter-price');
+      const gemSelect = document.getElementById('filter-gem');
+      const sortSelect = document.getElementById('sort-select');
+      const activeTags = document.getElementById('active-filters');
+
+      let currentSearchQuery = '';
+
+      // Read URL params on load
+      function readParams() {
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('category');
+        if (cat) {
+          for (let opt of categorySelect.options) {
+            if (opt.value.toLowerCase() === cat.toLowerCase()) {
+              categorySelect.value = opt.value;
+              break;
+            }
+          }
+        }
+        if (params.get('metal')) metalSelect.value = params.get('metal');
+        if (params.get('price')) priceSelect.value = params.get('price');
+        if (params.get('gem')) gemSelect.value = params.get('gem');
+        if (params.get('sort')) sortSelect.value = params.get('sort');
+        currentSearchQuery = params.get('search') || params.get('q') || '';
+      }
+
+      // Write URL params
+      function writeParams() {
+        const params = new URLSearchParams();
+        if (categorySelect.value) params.set('category', categorySelect.value);
+        if (metalSelect.value) params.set('metal', metalSelect.value);
+        if (priceSelect.value) params.set('price', priceSelect.value);
+        if (gemSelect.value) params.set('gem', gemSelect.value);
+        if (sortSelect.value && sortSelect.value !== 'bestselling') params.set('sort', sortSelect.value);
+        if (currentSearchQuery) params.set('search', currentSearchQuery);
+        const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+        window.history.replaceState({}, '', newUrl);
+      }
+
+      // Render active filter tags
+      function renderTags() {
+        if (!activeTags) return;
+        let html = '';
+        let hasActive = false;
+        if (currentSearchQuery) { html += `<span class="active-filter-tag" data-filter="search">Search: "${currentSearchQuery}" <span aria-label="Remove search">&times;</span></span>`; hasActive = true; }
+        if (categorySelect.value) { html += `<span class="active-filter-tag" data-filter="category">${categorySelect.value} <span aria-label="Remove filter">&times;</span></span>`; hasActive = true; }
+        if (metalSelect.value) { html += `<span class="active-filter-tag" data-filter="metal">${metalSelect.value} <span aria-label="Remove filter">&times;</span></span>`; hasActive = true; }
+        if (priceSelect.value) { html += `<span class="active-filter-tag" data-filter="price">${priceSelect.options[priceSelect.selectedIndex].text} <span aria-label="Remove filter">&times;</span></span>`; hasActive = true; }
+        if (gemSelect.value) { html += `<span class="active-filter-tag" data-filter="gem">${gemSelect.value} <span aria-label="Remove filter">&times;</span></span>`; hasActive = true; }
+        
+        if (hasActive) {
+          html += `<button class="clear-filters" style="background: none; border: none; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--color-muted-brass, #7A6435); text-decoration: underline; cursor: pointer; padding: 4px 8px;">Clear All</button>`;
+        }
+        
+        activeTags.innerHTML = html;
+
+        activeTags.querySelectorAll('.active-filter-tag').forEach(function(tag) {
+          tag.addEventListener('click', function() {
+            const f = tag.dataset.filter;
+            if (f === 'search') currentSearchQuery = '';
+            if (f === 'category') categorySelect.value = '';
+            if (f === 'metal') metalSelect.value = '';
+            if (f === 'price') priceSelect.value = '';
+            if (f === 'gem') gemSelect.value = '';
+            applyFilters();
+          });
+        });
+
+        activeTags.querySelectorAll('.clear-filters').forEach(function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            clearFilters();
+          });
+        });
+      }
+
+      function applyFilters() {
+        let products = window.Store ? window.Store.getProducts() : [];
+
+        // Search query filter
+        if (currentSearchQuery) {
+          const q = currentSearchQuery.toLowerCase();
+          products = products.filter(p => 
+            p.name.toLowerCase().includes(q) || 
+            p.description.toLowerCase().includes(q) || 
+            p.material.toLowerCase().includes(q) || 
+            p.category.toLowerCase().includes(q)
+          );
+        }
+
+        // Category filter
+        if (categorySelect.value) {
+          products = products.filter(p => p.category === categorySelect.value);
+        }
+
+        // Metal filter
+        if (metalSelect.value) {
+          const metal = metalSelect.value.toLowerCase();
+          products = products.filter(p => p.material.toLowerCase().includes(metal));
+        }
+
+        // Price filter
+        if (priceSelect.value) {
+          const range = priceSelect.value;
+          if (range === 'under-300') products = products.filter(p => p.price < 300);
+          else if (range === '300-700') products = products.filter(p => p.price >= 300 && p.price <= 700);
+          else if (range === '700-1000') products = products.filter(p => p.price >= 700 && p.price <= 1000);
+          else if (range === 'over-1000') products = products.filter(p => p.price > 1000);
+        }
+
+        // Gemstone filter
+        if (gemSelect.value) {
+          const gem = gemSelect.value.toLowerCase();
+          products = products.filter(p => p.material.toLowerCase().includes(gem));
+        }
+
+        // Sort
+        const sort = sortSelect.value || 'bestselling';
+        if (sort === 'price-asc') products.sort((a, b) => a.price - b.price);
+        else if (sort === 'price-desc') products.sort((a, b) => b.price - a.price);
+        else if (sort === 'bestselling') products.sort((a, b) => (b.bestseller ? 1 : 0) - (a.bestseller ? 1 : 0));
+        else if (sort === 'newest') products.sort((a, b) => b.id - a.id);
+
+        writeParams();
+        renderTags();
+
+        if (products.length === 0) {
+          grid.innerHTML = '';
+          emptyState.style.display = 'block';
+        } else {
+          emptyState.style.display = 'none';
+          grid.innerHTML = products.map(p => window.renderProductCard(p)).join('');
+        }
+      }
+
+      function clearFilters() {
+        currentSearchQuery = '';
+        categorySelect.value = '';
+        metalSelect.value = '';
+        priceSelect.value = '';
+        gemSelect.value = '';
+        sortSelect.value = 'bestselling';
+        applyFilters();
+      }
+
+      // Bind events
+      [categorySelect, metalSelect, priceSelect, gemSelect, sortSelect].forEach(function(sel) {
+        if (sel) sel.addEventListener('change', applyFilters);
+      });
+
+      document.querySelectorAll('.clear-filters').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          clearFilters();
+        });
+      });
+
+      // Show placeholders initially
+      // Assume renderPlaceholderCards is available from app.js
+      if (window.renderPlaceholderCards) {
+        grid.innerHTML = window.renderPlaceholderCards(8);
+      }
+
+      document.addEventListener('products-loaded', function() {
+        readParams();
+        applyFilters();
+      });
+      
+      // Fallback in case products-loaded doesn't fire immediately
+      if (window.Store && window.Store.getProducts().length > 0) {
+        readParams();
+        applyFilters();
+      }
+    })();
+  </script>
+</body>
+</html>

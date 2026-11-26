@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About &mdash; Aurelia &amp; Co.</title>
+    <meta name="description" content="The story behind Aurelia & Co. &mdash; fine jewelry crafted with intention, using ethically sourced materials and traditional techniques.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23231D19'/><text x='16' y='22' font-family='serif' font-size='14' fill='%23A47C3B' text-anchor='middle'>A&amp;Co</text></svg>">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://loremflickr.com/1200/630/jewelry,necklace?lock=100">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Public+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar--solid" role="navigation" aria-label="Main navigation">
+    <button class="navbar__hamburger" aria-label="Open menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="index.html" class="navbar__logo">Aurelia & Co.</a>
+    <ul class="navbar__links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar__icons">
+      <button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <a href="wishlist.html" aria-label="Wishlist" style="display:flex; align-items:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+      <a href="cart.html" class="navbar__cart" aria-label="Cart" style="position: relative;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" style="display:none">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" aria-hidden="true">
+    <button class="mobile-menu__close" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <ul class="mobile-menu__links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+  </div>
+    
+    <main>
+        <section class="hero-image-only">
+            <img src="https://loremflickr.com/1600/700/jewelry,workshop?lock=30" alt="Aurelia &amp; Co. jewelry workshop" style="width: 100%; height: 50vh; object-fit: cover; display: block;">
+        </section>
+
+        <section class="section about-story">
+            <div class="container">
+                <div class="story-grid" style="display: grid; grid-template-columns: 60% 1fr; gap: 4rem; align-items: center;">
+                    <div class="story-text">
+                        <span class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-primary); display: block; margin-bottom: 1rem;">OUR STORY</span>
+                        <h1 class="heading-lg" style="font-family: 'Fraunces', serif; font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 2rem; font-weight: 400; padding-left: 10%;">Made to Last a Lifetime</h1>
+                        <div class="story-content" style="padding-left: 10%; font-family: 'Public Sans', sans-serif; font-size: 1.1rem; line-height: 1.6; color: var(--text-on-light, #231D19);">
+                            <p style="margin-bottom: 1.5rem;">Aurelia &amp; Co. was founded on a simple belief: jewelry should be made to last a lifetime, not a season. Every piece in our collection is designed in-house and hand-finished by artisans who've spent decades perfecting their craft.</p>
+                            <p>We work only with recycled precious metals and responsibly sourced stones, because beauty shouldn't come at a cost we're not willing to name. From our hands to yours &mdash; this is jewelry made to be worn, loved, and one day, passed down.</p>
+                        </div>
+                    </div>
+                    <div class="story-image">
+                        <img src="images/about/aboutstory.png" alt="Aurelia &amp; Co. founder" style="width: 100%; height: auto; display: block; border-radius: 4px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--dark" style="background-color: var(--dark-section-bg, #231D19); color: var(--text-on-dark, #EDE4D2); padding: 5rem 0;">
+            <div class="container">
+                <span class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-primary, #A47C3B); display: block; margin-bottom: 1rem;">OUR PROCESS</span>
+                <h2 class="heading-md" style="font-family: 'Fraunces', serif; font-size: clamp(2rem, 3vw, 3rem); line-height: 1.2; margin-bottom: 4rem; font-weight: 400;">From Sketch to Heirloom</h2>
+                
+                <div class="process-steps" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                    <div class="step" style="text-align: left;">
+                        <img src="images/about/design.png" alt="Design process" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; margin-bottom: 1.5rem;">
+                        <div style="font-family: 'Fraunces', serif; font-size: 48px; color: var(--accent-primary, #A47C3B); line-height: 1; margin-bottom: 0.5rem;">01</div>
+                        <h3 class="heading-sm" style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin-bottom: 0.5rem;">Design</h3>
+                        <p style="font-family: 'Public Sans', sans-serif; font-size: 0.95rem; line-height: 1.5; opacity: 0.9;">Every piece starts as a hand-drawn sketch in our studio.</p>
+                    </div>
+                    <div class="step" style="text-align: left;">
+                        <img src="images/about/craft.png" alt="Craft process" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; margin-bottom: 1.5rem;">
+                        <div style="font-family: 'Fraunces', serif; font-size: 48px; color: var(--accent-primary, #A47C3B); line-height: 1; margin-bottom: 0.5rem;">02</div>
+                        <h3 class="heading-sm" style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin-bottom: 0.5rem;">Craft</h3>
+                        <p style="font-family: 'Public Sans', sans-serif; font-size: 0.95rem; line-height: 1.5; opacity: 0.9;">Master jewelers shape each item using traditional techniques.</p>
+                    </div>
+                    <div class="step" style="text-align: left;">
+                        <img src="images/about/certify.png" alt="Certify process" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; margin-bottom: 1.5rem;">
+                        <div style="font-family: 'Fraunces', serif; font-size: 48px; color: var(--accent-primary, #A47C3B); line-height: 1; margin-bottom: 0.5rem;">03</div>
+                        <h3 class="heading-sm" style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin-bottom: 0.5rem;">Certify</h3>
+                        <p style="font-family: 'Public Sans', sans-serif; font-size: 0.95rem; line-height: 1.5; opacity: 0.9;">Every stone is graded and certified before setting.</p>
+                    </div>
+                    <div class="step" style="text-align: left;">
+                        <img src="images/about/deliver.png" alt="Deliver process" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; margin-bottom: 1.5rem;">
+                        <div style="font-family: 'Fraunces', serif; font-size: 48px; color: var(--accent-primary, #A47C3B); line-height: 1; margin-bottom: 0.5rem;">04</div>
+                        <h3 class="heading-sm" style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin-bottom: 0.5rem;">Deliver</h3>
+                        <p style="font-family: 'Public Sans', sans-serif; font-size: 0.95rem; line-height: 1.5; opacity: 0.9;">Packaged in signature boxes with a certificate of authenticity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+  <!-- Footer -->
+  <footer class="footer" style="background-color: #1F2B22; color: #EDE4D2; padding: 4rem 0 2rem 0;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+      <div class="footer__grid" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+        <div class="footer__newsletter">
+          <h4 class="heading-sm" style="font-family: 'Fraunces', serif; margin-bottom: 1rem;">Stay in Touch</h4>
+          <p style="margin-bottom: 1.5rem;">Join our list for early access to new collections.</p>
+          <form class="newsletter-form" style="display: flex; gap: 0.5rem;">
+            <input type="email" placeholder="Enter your email" aria-label="Email address" required style="flex: 1; padding: 0.75rem; border: 1px solid #7A6435; background: transparent; color: #EDE4D2; border-radius: 4px;">
+            <button type="submit" class="btn btn--dark" style="padding: 0.75rem 1.5rem; background-color: #A47C3B; color: #231D19; border: none; border-radius: 4px; font-weight: 500; cursor: pointer;">Subscribe</button>
+          </form>
+        </div>
+        <div>
+          <h4 class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A6435; margin-bottom: 1rem;">Shop</h4>
+          <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><a href="shop.html" style="color: inherit; text-decoration: none;">All Jewelry</a></li>
+            <li><a href="shop.html?category=Rings" style="color: inherit; text-decoration: none;">Rings</a></li>
+            <li><a href="shop.html?category=Necklaces" style="color: inherit; text-decoration: none;">Necklaces</a></li>
+            <li><a href="shop.html?category=Earrings" style="color: inherit; text-decoration: none;">Earrings</a></li>
+            <li><a href="shop.html?category=Bracelets" style="color: inherit; text-decoration: none;">Bracelets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A6435; margin-bottom: 1rem;">Company</h4>
+          <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><a href="about.html" style="color: inherit; text-decoration: none;">About</a></li>
+            <li><a href="contact.html" style="color: inherit; text-decoration: none;">Contact</a></li>
+            <li><a href="faq.html" style="color: inherit; text-decoration: none;">FAQ</a></li>
+            <li><a href="shipping.html" style="color: inherit; text-decoration: none;">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom" style="border-top: 1px solid #7A6435; padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;">
+        <p>© 2026 Aurelia & Co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.querySelector('.navbar');
+            if (navbar && navbar.classList.contains('navbar--transparent')) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                });
+            }
+            
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const closeBtn = document.getElementById('mobile-menu-close');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (menuBtn && mobileMenu && closeBtn) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('open');
+                });
+                closeBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                });
+            }
+        });
+    </script>
+    <style>
+        .section {
+            padding: 5rem 0;
+        }
+        @media (max-width: 768px) {
+            .story-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .story-content, .story-grid .heading-lg {
+                padding-left: 0 !important;
+            }
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            .footer__grid {
+                grid-template-columns: 1fr !important;
+            }
+            .footer__trust-badges {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</body>
+</html>
